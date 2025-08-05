@@ -1,0 +1,9 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<div class="alert alert-success mt-4">
+    <h4>Email Verified</h4>
+    <p>Thank you, {{ member.first_name }}! Your email has been successfully verified.</p>
+    <a href="{% url 'member_list' %}" class="btn btn-primary">Go to Member List</a>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+
+
+{% extends 'members/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Add Member{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+          <h4 class="mb-0">
+            <i class="bi bi-person-plus-fill me-2"></i>Add New Member
+          </h4>
+        </div>
+        <div class="card-body">
+          <form method="post" id="memberForm">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label">First Name</label>
+              {% render_field form.first_name class="form-control" placeholder="Enter first name" %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Last Name</label>
+              {% render_field form.last_name class="form-control" placeholder="Enter last name" %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              {% render_field form.email class="form-control" placeholder="Enter email address" %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Joined Date</label>
+              {% render_field form.joined_date class="form-control" %}
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <button type="submit" id="submitBtn" class="btn btn-success">
+                  <i class="bi bi-check-circle-fill me-1"></i> Save
+                </button>
+              </div>
+
+              <a href="{% url 'member_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup loading modal (hidden by default) -->
+<div id="loadingPopup" class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-light text-center p-4">
+      <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <div>Sending Verification Mail...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Modal Spinner Script -->
+<script>
+  const form = document.getElementById('memberForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function () {
+    submitBtn.disabled = true;
+
+    // Show Bootstrap modal spinner
+    const loadingModal = new bootstrap.Modal(document.getElementById('loadingPopup'), {
+      backdrop: 'static',
+      keyboard: false
+    });
+    loadingModal.show();
+  });
+</script>
+{% endblock %}
+

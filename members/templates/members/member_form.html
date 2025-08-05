@@ -1,0 +1,31 @@
+{#{% extends 'members/base.html' %}#}
+{##}
+{#{% block title %}{{ form.instance.pk|yesno:"Edit Member,Add Member" }}{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<h2>{{ form.instance.pk|yesno:"Edit Member,Add New Member" }}</h2>#}
+{#<form method="post" novalidate>#}
+{#  {% csrf_token %}#}
+{#  {{ form.as_p }}#}
+{#  <button type="submit" class="btn btn-success">Save</button>#}
+{#  <a href="{% url 'member_list' %}" class="btn btn-secondary">Cancel</a>#}
+{#</form>#}
+{#{% endblock %}#}
+
+
+{% extends 'members/base.html' %}
+
+{% block title %}{{ form.instance.pk|yesno:"Edit Member,Add Member" }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>{{ form.instance.pk|yesno:"Edit Member,Add New Member" }}</h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'member_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

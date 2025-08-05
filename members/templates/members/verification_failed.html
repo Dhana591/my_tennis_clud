@@ -1,0 +1,9 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<div class="alert alert-danger mt-4">
+    <h4>Verification Failed</h4>
+    <p>The verification link is invalid or has expired.</p>
+    <a href="{% url 'member_list' %}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}
